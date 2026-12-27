@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Typing Assistant \u2014 local completion",
+  "version": "0.1.0",
+  "description": "Exact local repository completion and private prompt lookup. Requires the Windows companion.",
+  "permissions": [
+    "nativeMessaging",
+    "storage",
+    "scripting",
+    "activeTab",
+    "contextMenus"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Typing Assistant"
+  },
+  "incognito": "not_allowed",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'"
+  }
+}

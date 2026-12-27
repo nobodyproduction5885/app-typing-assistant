@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "catalogId": "synthetic-acceptance-catalog",
+  "revision": 1,
+  "entries": [
+    {
+      "id": "alpha",
+      "revision": 1,
+      "kind": "repository",
+      "label": "app-example-alpha",
+      "insertText": "app-example-alpha",
+      "aliases": [
+        "aea"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "beta",
+      "revision": 1,
+      "kind": "repository",
+      "label": "app-example-beta",
+      "insertText": "app-example-beta",
+      "aliases": [
+        "aeb"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "toolkit",
+      "revision": 1,
+      "kind": "repository",
+      "label": "dev-example-toolkit",
+      "insertText": "dev-example-toolkit",
+      "aliases": [
+        "det"
+      ],
+      "enabled": true
+    }
+  ],
+  "groups": [
+    {
+      "id": "main-repos",
+      "name": "Main repos",
+      "prefix": "",
+      "includeEntryIds": [
+        "alpha",
+        "beta",
+        "toolkit"
+      ],
+      "excludeEntryIds": [],
+      "pinnedEntryIds": [
+        "alpha"
+      ]
+    }
+  ],
+  "activeGroupIds": [
+    "main-repos"
+  ],
+  "rules": []
+}

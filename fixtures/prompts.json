@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "prompts": [
+    {
+      "id": "review-repository",
+      "title": "Review a repository",
+      "body": "Review the repository for correctness, usability, and data safety. Separate observed defects from unverified risks. Return the most important next action."
+    },
+    {
+      "id": "test-plan",
+      "title": "Write a focused test plan",
+      "body": "Create a focused test plan.\n\nCover the primary user journey, error handling, cancellation, and data preservation. Do not mark an unrun check as passed."
+    }
+  ]
+}

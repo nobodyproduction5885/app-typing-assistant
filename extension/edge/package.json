@@ -1,0 +1,12 @@
+{
+  "name": "typing-assistant-edge",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "build": "node ../../tools/build-extension.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3"
+  }
+}

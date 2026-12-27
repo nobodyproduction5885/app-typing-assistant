@@ -1,0 +1,10 @@
+<Solution>
+  <Project Path="src/Typing.Core/Typing.Core.csproj" />
+  <Project Path="src/Typing.NativeBridge/Typing.NativeBridge.csproj" />
+  <Project Path="src/Typing.Providers/Typing.Providers.csproj" />
+  <Project Path="src/Typing.Windows/Typing.Windows.csproj" />
+  <Project Path="src/Typing.Cli/Typing.Cli.csproj" />
+  <Project Path="src/Typing.Fixture/Typing.Fixture.csproj" />
+  <Project Path="tests/Typing.Core.Tests/Typing.Core.Tests.csproj" />
+  <Project Path="tests/Typing.Providers.Tests/Typing.Providers.Tests.csproj" />
+</Solution>

@@ -1,0 +1,725 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:nobodyworld:typing-assistant:edge-editor:2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "scope",
+    "runId",
+    "startedAt",
+    "completedAt",
+    "finalizedAt",
+    "status",
+    "identity",
+    "checks",
+    "observations",
+    "outOfScope",
+    "toolCalls",
+    "evidence",
+    "editorChecks",
+    "editor"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 2
+    },
+    "scope": {
+      "const": "typing-assistant-edge-editor"
+    },
+    "runId": {
+      "type": "string",
+      "pattern": "^typing-edge-"
+    },
+    "startedAt": {
+      "type": "string"
+    },
+    "completedAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "finalizedAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "$ref": "#/$defs/status"
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "artifact",
+        "harness",
+        "browser",
+        "extension"
+      ],
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "artifact": {
+          "$ref": "#/$defs/artifact"
+        },
+        "harness": {
+          "$ref": "#/$defs/harness"
+        },
+        "browser": {
+          "$ref": "#/$defs/browser"
+        },
+        "extension": {
+          "$ref": "#/$defs/extension"
+        }
+      }
+    },
+    "checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_identity",
+        "artifact_identity",
+        "harness_identity",
+        "browser_identity",
+        "install_extension",
+        "extension_identity",
+        "reload_extension",
+        "worker_inspection",
+        "trigger_extension_action",
+        "popup_inspection",
+        "worker_diagnostics",
+        "popup_diagnostics",
+        "host_permissions",
+        "cleanup",
+        "evidence_finalization"
+      ],
+      "properties": {
+        "source_identity": {
+          "$ref": "#/$defs/check"
+        },
+        "artifact_identity": {
+          "$ref": "#/$defs/check"
+        },
+        "harness_identity": {
+          "$ref": "#/$defs/check"
+        },
+        "browser_identity": {
+          "$ref": "#/$defs/check"
+        },
+        "install_extension": {
+          "$ref": "#/$defs/check"
+        },
+        "extension_identity": {
+          "$ref": "#/$defs/check"
+        },
+        "reload_extension": {
+          "$ref": "#/$defs/check"
+        },
+        "worker_inspection": {
+          "$ref": "#/$defs/check"
+        },
+        "trigger_extension_action": {
+          "$ref": "#/$defs/check"
+        },
+        "popup_inspection": {
+          "$ref": "#/$defs/check"
+        },
+        "worker_diagnostics": {
+          "$ref": "#/$defs/check"
+        },
+        "popup_diagnostics": {
+          "$ref": "#/$defs/check"
+        },
+        "host_permissions": {
+          "$ref": "#/$defs/check"
+        },
+        "cleanup": {
+          "$ref": "#/$defs/check"
+        },
+        "evidence_finalization": {
+          "$ref": "#/$defs/check"
+        }
+      }
+    },
+    "observations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "worker",
+        "popup",
+        "auxiliaryPages",
+        "diagnostics",
+        "grantedOrigins",
+        "lifecycle"
+      ],
+      "properties": {
+        "worker": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "popup": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "auxiliaryPages": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "diagnostics": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "worker",
+            "popup"
+          ],
+          "properties": {
+            "worker": {
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "popup": {
+              "type": [
+                "object",
+                "null"
+              ]
+            }
+          }
+        },
+        "grantedOrigins": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "lifecycle": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "windowId",
+            "closeAcknowledged",
+            "ownershipVerified"
+          ],
+          "properties": {
+            "windowId": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "closeAcknowledged": {
+              "type": "boolean"
+            },
+            "ownershipVerified": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "outOfScope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "native_messaging",
+        "registry",
+        "startup",
+        "native_windows_acceptance",
+        "browser_restart",
+        "os_process_exit",
+        "real_site_grants",
+        "native_candidate_ui"
+      ],
+      "properties": {
+        "native_messaging": {
+          "const": "NOT_RUN"
+        },
+        "registry": {
+          "const": "NOT_RUN"
+        },
+        "startup": {
+          "const": "NOT_RUN"
+        },
+        "native_windows_acceptance": {
+          "const": "NOT_RUN"
+        },
+        "browser_restart": {
+          "const": "NOT_RUN"
+        },
+        "os_process_exit": {
+          "const": "NOT_RUN"
+        },
+        "real_site_grants": {
+          "const": "NOT_RUN"
+        },
+        "native_candidate_ui": {
+          "const": "NOT_RUN"
+        }
+      }
+    },
+    "toolCalls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "generation",
+          "pageId",
+          "serviceWorkerId",
+          "status",
+          "elapsedMs"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "generation": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "pageId": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "serviceWorkerId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "$ref": "#/$defs/status"
+          },
+          "elapsedMs": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "sha256",
+          "bytes"
+        ],
+        "properties": {
+          "name": {
+            "const": "popup.png"
+          },
+          "sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "bytes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "editorChecks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fixture_server",
+        "fixture_page",
+        "synthetic_origin",
+        "content_activation",
+        "candidate_presentation",
+        "forward_cycle",
+        "backward_cycle",
+        "tab_acceptance",
+        "undo",
+        "dismissal",
+        "tab_invalidation",
+        "navigation_invalidation",
+        "fixture_reload",
+        "no_enter",
+        "no_submission",
+        "origin_revocation",
+        "provider_cleanup",
+        "server_cleanup"
+      ],
+      "properties": {
+        "fixture_server": {
+          "$ref": "#/$defs/check"
+        },
+        "fixture_page": {
+          "$ref": "#/$defs/check"
+        },
+        "synthetic_origin": {
+          "$ref": "#/$defs/check"
+        },
+        "content_activation": {
+          "$ref": "#/$defs/check"
+        },
+        "candidate_presentation": {
+          "$ref": "#/$defs/check"
+        },
+        "forward_cycle": {
+          "$ref": "#/$defs/check"
+        },
+        "backward_cycle": {
+          "$ref": "#/$defs/check"
+        },
+        "tab_acceptance": {
+          "$ref": "#/$defs/check"
+        },
+        "undo": {
+          "$ref": "#/$defs/check"
+        },
+        "dismissal": {
+          "$ref": "#/$defs/check"
+        },
+        "tab_invalidation": {
+          "$ref": "#/$defs/check"
+        },
+        "navigation_invalidation": {
+          "$ref": "#/$defs/check"
+        },
+        "fixture_reload": {
+          "$ref": "#/$defs/check"
+        },
+        "no_enter": {
+          "$ref": "#/$defs/check"
+        },
+        "no_submission": {
+          "$ref": "#/$defs/check"
+        },
+        "origin_revocation": {
+          "$ref": "#/$defs/check"
+        },
+        "provider_cleanup": {
+          "$ref": "#/$defs/check"
+        },
+        "server_cleanup": {
+          "$ref": "#/$defs/check"
+        }
+      }
+    },
+    "editor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "fixture",
+        "documents",
+        "failureDiagnostics",
+        "reload",
+        "revoked",
+        "providerRestored"
+      ],
+      "properties": {
+        "provider": {
+          "const": "synthetic-native-port"
+        },
+        "fixture": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "documents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "documentId",
+              "enters",
+              "submissions",
+              "undoInputs",
+              "keyEvents"
+            ],
+            "properties": {
+              "documentId": {
+                "type": "string"
+              },
+              "enters": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "submissions": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "undoInputs": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "keyEvents": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "failureDiagnostics": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "reload": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "revoked": {
+          "type": "boolean"
+        },
+        "providerRestored": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "status": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "BLOCKED",
+        "NOT_RUN"
+      ]
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "bytes",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "$ref": "#/$defs/sha256"
+          }
+        }
+      }
+    },
+    "source": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "root",
+        "branch",
+        "head",
+        "clean"
+      ],
+      "properties": {
+        "repository": {
+          "const": "Nobodyworld/app-typing-assistant"
+        },
+        "root": {
+          "type": "string"
+        },
+        "branch": {
+          "const": "build/initial-windows-stabilization"
+        },
+        "head": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "clean": {
+          "type": "boolean"
+        }
+      }
+    },
+    "artifact": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version",
+        "manifestVersion",
+        "files",
+        "sha256"
+      ],
+      "properties": {
+        "name": {
+          "const": "Typing Assistant — local completion"
+        },
+        "version": {
+          "type": "string"
+        },
+        "manifestVersion": {
+          "const": 3
+        },
+        "files": {
+          "$ref": "#/$defs/files"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "harness": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "nodeVersion",
+        "server",
+        "expectedMcpPackage",
+        "files",
+        "sha256"
+      ],
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "nodeVersion": {
+          "type": "string"
+        },
+        "server": {
+          "const": "typing-edge-devtools"
+        },
+        "expectedMcpPackage": {
+          "type": "string"
+        },
+        "files": {
+          "$ref": "#/$defs/files"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "browser": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "profilePath",
+        "executable",
+        "transport"
+      ],
+      "properties": {
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "profilePath": {
+          "type": "string"
+        },
+        "executable": {
+          "type": "string"
+        },
+        "transport": {
+          "const": "remote-debugging-pipe"
+        }
+      }
+    },
+    "extension": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "version",
+        "enabled"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-p]{32}$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "enabled": {
+          "type": "boolean"
+        }
+      }
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "code",
+        "message",
+        "details"
+      ],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "code": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "details": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

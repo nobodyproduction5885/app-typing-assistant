@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Typing Assistant — synthetic editor fixture</title>
+<style>body{max-width:900px;margin:36px auto;padding:0 24px;font:16px system-ui;background:#f7f9fb;color:#152536}label{display:block;margin:20px 0}textarea,input,[contenteditable]{box-sizing:border-box;width:100%;padding:14px;border:1px solid #a9b7c4;border-radius:6px;font:16px system-ui;background:white}textarea,[contenteditable]{min-height:130px}button{padding:10px 18px}code{background:#e4eaf0;padding:2px 5px}</style>
+<h1>Synthetic editor acceptance</h1><p>Use synthetic names only. Enable this exact site in the extension. Test <code>app-example</code>, cycling, Tab, Escape, undo, and <code>~p </code>. This page is not a ChatGPT or Codex compatibility result.</p>
+<form id="synthetic-form" action="/" method="post"><label>Textarea A<textarea id="first" aria-label="Textarea A"></textarea></label><label>Textarea B<textarea id="second" aria-label="Textarea B"></textarea></label>
+<label>Rich editable field<div id="rich" contenteditable="true" role="textbox" aria-label="Rich editable field" aria-multiline="true"><p></p></div></label>
+<label>Password — must be excluded<input type="password" autocomplete="new-password"></label><label>Read-only — must be excluded<textarea readonly>app-example-do-not-change</textarea></label>
+<button type="submit">Synthetic submit sentinel</button></form>
+<p>Submission is prevented and counted locally. No model call, telemetry, or persistent storage is attached to these fields.</p><script src="/browser-editor.js"></script></html>
